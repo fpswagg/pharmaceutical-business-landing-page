@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cambrian - Clone</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS Reset and Basic Setup */
+        :root {
+            --dark-blue: #00102A;
+            --light-beige: #FDF9F3;
+            --text-dark: #2d2d2d;
+            --text-light: #EAE8E2;
+            --accent-green: #00A884;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+            background-color: var(--dark-blue);
+            color: var(--text-light);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: opacity 0.3s ease;
+        }
+
+        a:hover {
+            opacity: 0.8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 30px;
+        }
+
+        /* Header and Navigation */
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            position: absolute;
+            width: 100%;
+            z-index: 10;
+        }
+        
+        .header .container {
+             display: flex;
+             justify-content: space-between;
+             align-items: center;
+             width: 100%;
+        }
+
+        .logo {
+            font-weight: bold;
+            font-size: 24px;
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+            font-size: 14px;
+        }
+
+        
+         .btn-grad {background-image: linear-gradient(to right, #77A1D3 0%, #79CBCA  51%, #77A1D3  100%)}
+         .btn-grad {
+            margin-left: 30px;
+            padding: 10px 20px;
+            text-align: center;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: white;            
+            font-size: 14px;
+            border-radius: 10px;
+            display: inline-block;
+            cursor: pointer;
+          }
+
+          .btn-grad:hover {
+            background-position: right center; /* change the direction of the change here */
+            color: #fff;
+            text-decoration: none;
+          }
+         
+
+        .contact-btn {
+            background-color: var(--accent-green);
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-left: 30px;
+            transition: background-color 0.3s ease;
+        }
+
+        .contact-btn:hover {
+            background-color: #008a6d;
+        }
+
+        /* Hero Section */
+        .hero {
+            background-color: var(--dark-blue);
+            padding: 220px 0 150px;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0%;
+            overflow: hidden;
+            transform-origin: top left;
+            transform: translateY(-50%);
+            width: 100%;
+            height:100%;
+            background: url('/static/hero.jpg') no-repeat center center;
+            background-size: cover;
+            opacity: 0.8;
+            z-index: 1;
+        }
+
+        .hero .container {
+            position: relative;
+            z-index: 2;
+            padding-left: 40%;
+        }
+
+        .hero h1 {
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 18px;
+            max-width: 550px;
+            margin: 20px 0 0;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Content Sections */
+        .content-section {
+            padding: 120px 0;
+            position: relative;
+            z-index: 10;
+        }
+        
+        .content-section.bg-light {
+            background-color: var(--light-beige);
+            color: var(--text-dark);
+            margin-top: -80px; /* Pull up to overlap with hero's curve */
+            padding-top: 200px; /* Add padding to account for the overlap */
+            clip-path: ellipse(120% 100% at 50% 100%);
+        }
+        
+        .split-section {
+            display: flex;
+            align-items: center;
+            gap: 80px;
+        }
+
+        .split-section .text-content,
+        .split-section .visual-content {
+            flex: 1;
+        }
+        
+        .advancements .visual-content {
+           display: grid;
+           grid-template-columns: repeat(3, 1fr);
+           gap: 20px;
+           justify-items: center;
+        }
+
+        .visual-item {
+            width: 140px;
+            height: 140px;
+            
+            border-radius: 10px;
+            background-size: cover;
+            background-position: center;
+            transition: transform 0.3s ease;
+        }
+        .visual-item:hover {
+            transform: scale(1.05);
+        }
+
+        h2 {
+            font-size: 48px;
+            font-weight: 500;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+        
+        .text-content p {
+            font-size: 16px;
+            line-height: 1.7;
+            margin-bottom: 30px;
+            max-width: 450px;
+        }
+        
+        .learn-more {
+            color: var(--text-dark);
+            font-weight: bold;
+        }
+        .learn-more.light {
+            color: var(--text-light);
+        }
+
+        /* Building Medicines Section */
+        .medicines .visual-content {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 5%;
+        }
+         .medicines .text-content {
+            padding-left: 5%;
+        }
+        .medicines-graphic {
+            width: 400px;
+            height: 450px;
+            background: url('https://static.vecteezy.com/system/resources/thumbnails/065/851/062/small_2x/geometric-design-featuring-intersecting-gold-lines-forms-abstract-pattern-with-central-diamond-shape-elegant-and-modern-style-creates-sense-of-sophistication-and-luxury-png.png') no-repeat center center;
+            background-size: contain;
+        }
+
+        /* The Story Section */
+        .story {
+            background-color: var(--dark-blue);
+            text-align: center;
+            padding: 120px 0;
+        }
+        
+        .story::before {
+            content: '';
+            position: absolute;
+            top: 20%;
+            left: 10%;
+            width: 200px;
+            height: 200px;
+            background: url('https://i.imgur.com/uR1G5Yh.png') no-repeat center center;
+            background-size: contain;
+            opacity: 0.1;
+            filter: invert(1);
+        }
+
+
+        .story p {
+            max-width: 600px;
+            margin: 0 auto 40px;
+            color: rgba(255, 255, 255, 0.8);
+            line-height: 1.6;
+        }
+
+        .video-placeholder {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 12px;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .video-placeholder img {
+            width: 100%;
+            display: block;
+            border-radius: 6px;
+        }
+
+        /* CTA Section */
+        .cta {
+            padding: 120px 0;
+            text-align: center;
+            position: relative;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: url('https://i.imgur.com/uR1G5Yh.png') no-repeat center center;
+            background-size: contain;
+            opacity: 0.1;
+            filter: invert(1);
+        }
+
+        /* Footer */
+        .footer {
+            padding: 50px 0 30px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.6);
+        }
+        
+        .footer .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding-top: 30px;
+        }
+
+        .footer-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        /* Animations */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .shimmer-text {
+            position: relative;
+            color: transparent;
+            -webkit-background-clip: text;
+            background-clip: text;
+            background-image: linear-gradient(90deg, #ddd, #fff, #ddd);
+            animation: shimmer-background 8s linear infinite;
+            background-size: 200% 100%;
+        }
+
+        @keyframes shimmer-background {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+
+    </style>
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <a href="#" class="logo">LOGO</a>
+            <nav class="nav">
+                <ul class="nav-links">
+                    <li><a href="#">About</a></li>
+                    <li><a href="#">Science</a></li>
+                    <li><a href="#">Pipeline</a></li>
+                    <li><a href="#">Team</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">News & Media</a></li>
+                    <li><a href="#">Blog</a></li>
+                </ul>
+                <a href="#" class="btn-grad">Contact</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <h1 class="fade-in shimmer-text">Catalyzing breakthroughs</h1>
+                <p class="fade-in" style="transition-delay: 0.2s;">We are a Distributed Development Company (DisCo) building the medicines that will redefine healthcare in the 21st century—therapeutics to treat and prevent the diseases of aging.</p>
+            </div>
+        </section>
+
+        <section class="content-section bg-light advancements">
+            <div class="container split-section">
+                <div class="visual-content fade-in">
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                </div>
+                <div class="text-content">
+                    <h2 class="fade-in">Harnessing advancements in aging biology</h2>
+                    <p class="fade-in" style="transition-delay: 0.2s;">We combine the discoveries of our academic partners with the drug development expertise of our team to build a pipeline of next-generation medicines that will change the way we treat disease.</p>
+                    <a href="#" class="learn-more fade-in" style="transition-delay: 0.4s;">Learn more about our science ></a>
+                </div>
+            </div>
+        </section>
+        
+        <section class="content-section medicines">
+            <div class="container split-section">
+                <div class="text-content">
+                    <h2 class="fade-in shimmer-text">Building medicines of the future</h2>
+                    <p class="fade-in" style="transition-delay: 0.2s;">We are building a portfolio of companies with the vision to treat and prevent the diseases of aging. Today, this pipeline is comprised of 14 novel therapies, each with the potential to enhance and extend healthy human lifespan.</p>
+                    <a href="#" class="learn-more light fade-in" style="transition-delay: 0.4s;">See our pipeline ></a>
+                </div>
+                <div class="visual-content fade-in">
+                     <div class="medicines-graphic"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="story">
+            <div class="container">
+                <h2 class="fade-in shimmer-text">The Story</h2>
+                <p class="fade-in" style="transition-delay: 0.2s;">We are building the future of medicine. A future where a single intervention can prevent cancer, Alzheimer's, and heart failure at the same time. A future where we live longer, healthier lives, unburdened from the fear of disease.</p>
+                <div class="video-placeholder fade-in" style="transition-delay: 0.4s;">
+                    <img src="/static/story.jpg" alt="Video Player Placeholder">
+                </div>
+            </div>
+        </section>
+        
+        <section class="cta">
+             <div class="container">
+                <h2 class="fade-in shimmer-text">We want to hear from you.</h2>
+                <a href="#" class="btn-grad fade-in" style="transition-delay: 0.2s;">Contact us</a>
+             </div>
+        </section>
+
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="copyright">Brand Logo &copy; 2023 Cambrian Biopharma, Inc. All rights reserved.</div>
+            <div class="footer-links">
+                <a href="#">Privacy</a>
+                <a href="#">Legal</a>
+                <a href="#">X</a>
+                <a href="#">LI</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            const targets = document.querySelectorAll('.fade-in');
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    // When the element is in view, add the 'is-visible' class
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                    }
+                });
+            }, {
+                threshold: 0.1 // Trigger when 10% of the element is visible
+            });
+
+            // Observe each target
+            targets.forEach(target => {
+                observer.observe(target);
+            });
+        });
+    </script>
+
+</body>
+</html>
