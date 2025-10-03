@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -54,12 +55,12 @@
             width: 100%;
             z-index: 10;
         }
-        
+
         .header .container {
-             display: flex;
-             justify-content: space-between;
-             align-items: center;
-             width: 100%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
         }
 
         .logo {
@@ -79,27 +80,31 @@
             font-size: 14px;
         }
 
-        
-         .btn-grad {background-image: linear-gradient(to right, #77A1D3 0%, #79CBCA  51%, #77A1D3  100%)}
-         .btn-grad {
+
+        .btn-grad {
+            background-image: linear-gradient(to right, #77A1D3 0%, #79CBCA 51%, #77A1D3 100%)
+        }
+
+        .btn-grad {
             margin-left: 30px;
             padding: 10px 20px;
             text-align: center;
             transition: 0.5s;
             background-size: 200% auto;
-            color: white;            
+            color: white;
             font-size: 14px;
             border-radius: 10px;
             display: inline-block;
             cursor: pointer;
-          }
+        }
 
-          .btn-grad:hover {
-            background-position: right center; /* change the direction of the change here */
+        .btn-grad:hover {
+            background-position: right center;
+            /* change the direction of the change here */
             color: #fff;
             text-decoration: none;
-          }
-         
+        }
+
 
         .contact-btn {
             background-color: var(--accent-green);
@@ -122,7 +127,7 @@
             position: relative;
             overflow: hidden;
         }
-        
+
         .hero::before {
             content: '';
             position: absolute;
@@ -132,8 +137,8 @@
             transform-origin: top left;
             transform: translateY(-50%);
             width: 100%;
-            height:100%;
-            background: url('/static/hero.jpg') no-repeat center center;
+            height: 100%;
+            background: url('./static/hero.jpg') no-repeat center center;
             background-size: cover;
             opacity: 0.8;
             z-index: 1;
@@ -165,15 +170,17 @@
             position: relative;
             z-index: 10;
         }
-        
+
         .content-section.bg-light {
             background-color: var(--light-beige);
             color: var(--text-dark);
-            margin-top: -80px; /* Pull up to overlap with hero's curve */
-            padding-top: 200px; /* Add padding to account for the overlap */
+            margin-top: -80px;
+            /* Pull up to overlap with hero's curve */
+            padding-top: 200px;
+            /* Add padding to account for the overlap */
             clip-path: ellipse(120% 100% at 50% 100%);
         }
-        
+
         .split-section {
             display: flex;
             align-items: center;
@@ -184,23 +191,24 @@
         .split-section .visual-content {
             flex: 1;
         }
-        
+
         .advancements .visual-content {
-           display: grid;
-           grid-template-columns: repeat(3, 1fr);
-           gap: 20px;
-           justify-items: center;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            justify-items: center;
         }
 
         .visual-item {
             width: 140px;
             height: 140px;
-            
+
             border-radius: 10px;
             background-size: cover;
             background-position: center;
             transition: transform 0.3s ease;
         }
+
         .visual-item:hover {
             transform: scale(1.05);
         }
@@ -211,18 +219,19 @@
             margin-bottom: 20px;
             line-height: 1.3;
         }
-        
+
         .text-content p {
             font-size: 16px;
             line-height: 1.7;
             margin-bottom: 30px;
             max-width: 450px;
         }
-        
+
         .learn-more {
             color: var(--text-dark);
             font-weight: bold;
         }
+
         .learn-more.light {
             color: var(--text-light);
         }
@@ -233,9 +242,11 @@
             justify-content: flex-end;
             padding-right: 5%;
         }
-         .medicines .text-content {
+
+        .medicines .text-content {
             padding-left: 5%;
         }
+
         .medicines-graphic {
             width: 400px;
             height: 450px;
@@ -249,7 +260,7 @@
             text-align: center;
             padding: 120px 0;
         }
-        
+
         .story::before {
             content: '';
             position: absolute;
@@ -277,7 +288,7 @@
             background-color: #fff;
             padding: 12px;
             border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
         }
 
         .video-placeholder img {
@@ -313,7 +324,7 @@
             font-size: 14px;
             color: rgba(255, 255, 255, 0.6);
         }
-        
+
         .footer .container {
             display: flex;
             justify-content: space-between;
@@ -333,6 +344,7 @@
             transform: translateY(30px);
             transition: opacity 0.8s ease-out, transform 0.8s ease-out;
         }
+
         .fade-in.is-visible {
             opacity: 1;
             transform: translateY(0);
@@ -349,12 +361,17 @@
         }
 
         @keyframes shimmer-background {
-            0% { background-position: 200% 0; }
-            100% { background-position: -200% 0; }
-        }
+            0% {
+                background-position: 200% 0;
+            }
 
+            100% {
+                background-position: -200% 0;
+            }
+        }
     </style>
 </head>
+
 <body>
 
     <header class="header">
@@ -379,40 +396,65 @@
         <section class="hero">
             <div class="container">
                 <h1 class="fade-in shimmer-text">Catalyzing breakthroughs</h1>
-                <p class="fade-in" style="transition-delay: 0.2s;">We are a Distributed Development Company (DisCo) building the medicines that will redefine healthcare in the 21st century—therapeutics to treat and prevent the diseases of aging.</p>
+                <p class="fade-in" style="transition-delay: 0.2s;">We are a Distributed Development Company (DisCo)
+                    building the medicines that will redefine healthcare in the 21st century—therapeutics to treat and
+                    prevent the diseases of aging.</p>
             </div>
         </section>
 
         <section class="content-section bg-light advancements">
             <div class="container split-section">
                 <div class="visual-content fade-in">
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
-                    <div class="visual-item" style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');"></div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
+                    <div class="visual-item"
+                        style="background-image: url('https://static.vecteezy.com/system/resources/thumbnails/067/714/967/small_2x/intricate-black-mandala-art-abstract-swirl-geometric-pattern-elegant-meditative-design-element-free-png.png');">
+                    </div>
                 </div>
                 <div class="text-content">
                     <h2 class="fade-in">Harnessing advancements in aging biology</h2>
-                    <p class="fade-in" style="transition-delay: 0.2s;">We combine the discoveries of our academic partners with the drug development expertise of our team to build a pipeline of next-generation medicines that will change the way we treat disease.</p>
-                    <a href="#" class="learn-more fade-in" style="transition-delay: 0.4s;">Learn more about our science ></a>
+                    <p class="fade-in" style="transition-delay: 0.2s;">We combine the discoveries of our academic
+                        partners with the drug development expertise of our team to build a pipeline of next-generation
+                        medicines that will change the way we treat disease.</p>
+                    <a href="#" class="learn-more fade-in" style="transition-delay: 0.4s;">Learn more about our science
+                        ></a>
                 </div>
             </div>
         </section>
-        
+
         <section class="content-section medicines">
             <div class="container split-section">
                 <div class="text-content">
                     <h2 class="fade-in shimmer-text">Building medicines of the future</h2>
-                    <p class="fade-in" style="transition-delay: 0.2s;">We are building a portfolio of companies with the vision to treat and prevent the diseases of aging. Today, this pipeline is comprised of 14 novel therapies, each with the potential to enhance and extend healthy human lifespan.</p>
+                    <p class="fade-in" style="transition-delay: 0.2s;">We are building a portfolio of companies with the
+                        vision to treat and prevent the diseases of aging. Today, this pipeline is comprised of 14 novel
+                        therapies, each with the potential to enhance and extend healthy human lifespan.</p>
                     <a href="#" class="learn-more light fade-in" style="transition-delay: 0.4s;">See our pipeline ></a>
                 </div>
                 <div class="visual-content fade-in">
-                     <div class="medicines-graphic"></div>
+                    <div class="medicines-graphic"></div>
                 </div>
             </div>
         </section>
@@ -420,18 +462,20 @@
         <section class="story">
             <div class="container">
                 <h2 class="fade-in shimmer-text">The Story</h2>
-                <p class="fade-in" style="transition-delay: 0.2s;">We are building the future of medicine. A future where a single intervention can prevent cancer, Alzheimer's, and heart failure at the same time. A future where we live longer, healthier lives, unburdened from the fear of disease.</p>
+                <p class="fade-in" style="transition-delay: 0.2s;">We are building the future of medicine. A future
+                    where a single intervention can prevent cancer, Alzheimer's, and heart failure at the same time. A
+                    future where we live longer, healthier lives, unburdened from the fear of disease.</p>
                 <div class="video-placeholder fade-in" style="transition-delay: 0.4s;">
-                    <img src="/static/story.jpg" alt="Video Player Placeholder">
+                    <img src="./static/story.jpg" alt="Video Player Placeholder">
                 </div>
             </div>
         </section>
-        
+
         <section class="cta">
-             <div class="container">
+            <div class="container">
                 <h2 class="fade-in shimmer-text">We want to hear from you.</h2>
                 <a href="#" class="btn-grad fade-in" style="transition-delay: 0.2s;">Contact us</a>
-             </div>
+            </div>
         </section>
 
     </main>
@@ -449,7 +493,7 @@
     </footer>
 
     <script>
-        document.addEventListener("DOMContentLoaded", function() {
+        document.addEventListener("DOMContentLoaded", function () {
             const targets = document.querySelectorAll('.fade-in');
 
             const observer = new IntersectionObserver((entries, observer) => {
@@ -471,4 +515,5 @@
     </script>
 
 </body>
+
 </html>
